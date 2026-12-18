@@ -9,13 +9,25 @@ grafana=${GRAFANA_URL:-http://127.0.0.1:3001}
 k() { kubectl --context "$context" "$@"; }
 
 printf 'Set A verification at %s UTC\n' "$(date -u +'%Y-%m-%d %H:%M:%S')"
-k -n bookstore get pods,deployments,services,pvc,ingress
+k -n bookstore get pods,deployments,services,pvc
+k -n bookstore get ingress
 k -n bookstore get configmap bookstore-config -o yaml
 k -n bookstore describe secret bookstore-db
 for deployment in postgres backend frontend; do
   k -n bookstore rollout status "deployment/$deployment" --timeout=30s
 done
 [[ $(k -n bookstore get pvc postgres-data -o jsonpath='{.status.phase}') == Bound ]]
+k -n bookstore get service backend postgres frontend -o json | jq -e '
+  [.items[] | {name:.metadata.name, type:.spec.type}]
+  | select(sort_by(.name) == [{name:"backend",type:"ClusterIP"},
+    {name:"frontend",type:"NodePort"},{name:"postgres",type:"ClusterIP"}])'
+k -n bookstore get deployment backend frontend -o json | jq -e '
+  [.items[] | .metadata.name as $name | .spec.template.spec.containers[0]
+    | {name:$name, resources, readiness:.readinessProbe.httpGet.path,
+       liveness:.livenessProbe.httpGet.path}]
+  | select(all(.[]; .resources.requests.cpu and .resources.requests.memory
+    and .resources.limits.cpu and .resources.limits.memory))
+  | select(any(.[]; .name == "backend" and .readiness == "/health" and .liveness == "/health"))'
 k -n bookstore-monitoring get pods,deployments,services
 
 printf '\nCatalogue and order through %s\n' "$app"

@@ -40,7 +40,9 @@ deploy_monitoring() {
   if [[ -n ${KUBELET_CA_FILE:-} ]]; then
     config_map kubelet-ca "ca.crt=$KUBELET_CA_FILE"
   elif [[ $context == minikube ]]; then
-    kubelet_ca=$(minikube -p minikube ssh -- 'sudo cat /var/lib/minikube/certs/ca.crt')
+    # Minikube stores the serving leaf first, followed by its dedicated signing CA.
+    kubelet_ca=$(minikube -p minikube ssh -- 'sudo cat /var/lib/kubelet/pki/kubelet.crt' </dev/null |
+      awk '/BEGIN CERTIFICATE/ { certificate++ } certificate > 1')
     printf '%s\n' "$kubelet_ca" | openssl x509 -noout
     printf '%s\n' "$kubelet_ca" | config_map kubelet-ca 'ca.crt=/dev/stdin'
   else
