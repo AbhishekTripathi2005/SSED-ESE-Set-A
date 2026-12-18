@@ -9,7 +9,8 @@
 | PostgreSQL persistence across a Pod replacement | [PostgreSQL check](postgres-persistence.txt) |
 | Catalogue, demo order, metrics, live queries and Grafana provisioning | [Initial verification](verification.txt), [post-demo verification](final-verification.txt), [traffic generation](traffic-generation.txt) |
 | Prometheus syntax validation and kubelet RBAC | [Configuration and permissions](prometheus-config-and-rbac.txt) |
-| Grafana-managed alert evaluation during controlled 503 traffic | [Alert demonstration](alert-demonstration.txt), [firing error-rate sample](alert-live-metrics.txt) |
+| Grafana-managed alert evaluation during controlled 503 traffic | [Alert demonstration](alert-demonstration.txt), [firing error-rate sample](alert-live-metrics.txt), [recovery to Normal](alert-recovery.txt) |
+| GitHub submission | [Opened pull request verification](github-submission.txt) |
 
 ## Browser screenshots
 

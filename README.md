@@ -225,6 +225,7 @@ The React frontend is built with Vite and served by Nginx. Browser requests to `
 | Resource | URL |
 |---|---|
 | GitHub fork | [AbhishekTripathi2005/SSED-ESE-Set-A](https://github.com/AbhishekTripathi2005/SSED-ESE-Set-A) |
+| Examination pull request | [atindeRR/SSED-ESE-Set-A #3](https://github.com/atindeRR/SSED-ESE-Set-A/pull/3) |
 | Frontend image | [abhishektri2005/bookstore-frontend:v1.0](https://hub.docker.com/r/abhishektri2005/bookstore-frontend/tags) |
 | Backend image | [abhishektri2005/bookstore-backend:v1.0](https://hub.docker.com/r/abhishektri2005/bookstore-backend/tags) |
 | Application | [http://127.0.0.1:8080](http://127.0.0.1:8080/) |
